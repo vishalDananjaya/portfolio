@@ -27,6 +27,18 @@ import type {
   MediaAsset,
 } from '../types/cms';
 
+const CACHE_KEY_SETTINGS = 'vd_cms_site_settings';
+const CACHE_KEY_HOME = 'vd_cms_home_config';
+
+function readCache<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 interface CMSContextValue {
   loading: boolean;
   siteSettings: SiteSettings;
@@ -67,8 +79,12 @@ export const useCMS = () => useContext(CMSContext);
 
 export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [loading, setLoading] = useState(isSupabaseConfigured);
-  const [siteSettings, setSiteSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
-  const [homeConfig, setHomeConfig] = useState<HomeConfig>(DEFAULT_HOME_CONFIG);
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(() =>
+    readCache<SiteSettings>(CACHE_KEY_SETTINGS, DEFAULT_SITE_SETTINGS)
+  );
+  const [homeConfig, setHomeConfig] = useState<HomeConfig>(() =>
+    readCache<HomeConfig>(CACHE_KEY_HOME, DEFAULT_HOME_CONFIG)
+  );
   const [timelineItems, setTimelineItems] = useState<HomeTimelineItem[]>(DEFAULT_TIMELINE_ITEMS);
   const [bentoTiles, setBentoTiles] = useState<HomeBentoTile[]>(DEFAULT_BENTO_TILES);
   const [filterOptions, setFilterOptions] = useState<ProjectFilterOption[]>(DEFAULT_FILTER_OPTIONS);
@@ -112,8 +128,16 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         supabase.from('media_assets').select('*').order('created_at', { ascending: false }),
       ]);
 
-      if (settingsRes.data) setSiteSettings(settingsRes.data as SiteSettings);
-      if (homeRes.data) setHomeConfig(homeRes.data as HomeConfig);
+      if (settingsRes.data) {
+        const nextSettings = settingsRes.data as SiteSettings;
+        setSiteSettings(nextSettings);
+        localStorage.setItem(CACHE_KEY_SETTINGS, JSON.stringify(nextSettings));
+      }
+      if (homeRes.data) {
+        const nextHome = homeRes.data as HomeConfig;
+        setHomeConfig(nextHome);
+        localStorage.setItem(CACHE_KEY_HOME, JSON.stringify(nextHome));
+      }
       if (timelineRes.data && timelineRes.data.length > 0) setTimelineItems(timelineRes.data as HomeTimelineItem[]);
       if (bentoRes.data && bentoRes.data.length > 0) setBentoTiles(bentoRes.data as HomeBentoTile[]);
       if (filtersRes.data && filtersRes.data.length > 0) setFilterOptions(filtersRes.data as ProjectFilterOption[]);
