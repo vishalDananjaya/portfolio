@@ -1,0 +1,601 @@
+import type {
+  SiteSettings,
+  HomeConfig,
+  HomeTimelineItem,
+  HomeBentoTile,
+  ProjectFilterOption,
+  Project,
+  Achievement,
+  EducationItem,
+  HubResource,
+  SocialLink,
+  MediaAsset,
+} from '../types/cms';
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  id: 1,
+  site_name: 'VISHAL DANANJAYA',
+  logo_url: '',
+  logo_bg_color: '#A3D245',
+  primary_accent: '#A3D245',
+  font_family: 'Inter',
+  nav_links: [
+    { id: 'home', label: 'Home', path: '/', visible: true },
+    { id: 'projects', label: 'Projects', path: '/projects', visible: true },
+    { id: 'achievement', label: 'Achievement', path: '/achievement', visible: true },
+    { id: 'education', label: 'Education', path: '/education', visible: true },
+    { id: 'hub', label: 'Hub', path: '/hub', visible: true },
+    { id: 'social', label: 'Social', path: '/social', visible: true },
+  ],
+  connect_label: 'Connect',
+  seo_title: 'VISHAL DANANJAYA — AI, Data & Software Portfolio',
+  seo_description: 'Teaching and spreading awareness about DATA, AI model training, and human-AI synergy.',
+  og_image: '',
+  footer_text: '© 2026 Vishal Dananjaya. Built for AI & Human Synergy.',
+  availability_status: 'Open to AI, Data & Full-Stack Collaborations',
+  availability_active: true,
+  contact_email: 'vishal@dananjaya.dev',
+  whatsapp_url: 'https://wa.me/',
+  cv_url: '',
+  site_views: 1420,
+};
+
+export const DEFAULT_HOME_CONFIG: HomeConfig = {
+  id: 1,
+  hero_title: 'VISHAL DANANJAYA',
+  hero_paragraph_1:
+    "In 2026.12.24 I got an opportunity to teach and make aware students about 'DATA' and 'HOW TO TRAIN' them for future use such as AI training, model training, and machine learning.",
+  hero_paragraph_2:
+    'A person who envisions and dreams about Artificial Intelligence and human synergy in the real world — learning and spreading knowledge to make the world a better place for everyone.',
+  hero_bg_image:
+    'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80',
+  portrait_image:
+    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+  portrait_alt: 'Vishal Dananjaya Portrait',
+  featured_left_badge: 'FEATURED PROJECT',
+  featured_left_title: 'University Assist Chatbot & RAG Knowledge Engine',
+  featured_left_subtitle:
+    'An intelligent campus assistant trained on academic handbooks, lecture schedules, and student FAQs using modern LLM pipelines.',
+  featured_left_image:
+    'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80',
+  featured_left_link: '/projects/university-assist-chatbot',
+  featured_right_badge: 'WORKSHOP SPOTLIGHT · 2026.12.24',
+  featured_right_title: 'Data Literacy & AI Model Training Awareness Session',
+  featured_right_subtitle:
+    'Empowering students to understand structured datasets, feature engineering, and ethical AI training workflows.',
+  featured_right_image:
+    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80',
+  featured_right_link: '/achievement',
+  bottom_banner_badge: 'HUMAN × AI SYNERGY',
+  bottom_banner_title: "Let's build something impactful together.",
+  bottom_banner_subtitle:
+    'Explore open-source AI/ML datasets, study notes, full-stack templates, or reach out for workshops and software engineering.',
+  bottom_banner_cta: 'Start a Conversation',
+  bottom_banner_link: '/connect',
+  bottom_banner_image: '',
+};
+
+export const DEFAULT_TIMELINE_ITEMS: HomeTimelineItem[] = [
+  {
+    id: 'tl-1',
+    title: 'Boarding booking website',
+    subtitle: 'Full-stack accommodation discovery & booking platform',
+    project_slug: 'boarding-booking-website',
+    external_url: '',
+    is_active_default: false,
+    sort_order: 1,
+  },
+  {
+    id: 'tl-2',
+    title: 'Group chat web app',
+    subtitle: 'Real-time team & study room messaging web application',
+    project_slug: 'group-chat-web-app',
+    external_url: '',
+    is_active_default: false,
+    sort_order: 2,
+  },
+  {
+    id: 'tl-3',
+    title: 'University assist chatbot',
+    subtitle: 'AI-powered RAG assistant for campus & student support',
+    project_slug: 'university-assist-chatbot',
+    external_url: '',
+    is_active_default: true,
+    sort_order: 3,
+  },
+  {
+    id: 'tl-4',
+    title: 'Data & AI training hub',
+    subtitle: 'Open datasets, model training guides & student workshops',
+    project_slug: 'data-ai-training-hub',
+    external_url: '',
+    is_active_default: false,
+    sort_order: 4,
+  },
+];
+
+export const DEFAULT_BENTO_TILES: HomeBentoTile[] = [
+  {
+    id: 'bt-1',
+    slot_index: 1,
+    label: 'CURRENT FOCUS',
+    title: 'AI & Data Education',
+    subtitle: 'Training students on datasets & ML pipelines',
+    bg_color: '#CF0F0F',
+    text_color: '#FFFFFF',
+    image_url: '',
+    link_url: '/achievement',
+    col_span: 2,
+    visible: true,
+    sort_order: 1,
+  },
+  {
+    id: 'bt-2',
+    slot_index: 2,
+    label: 'EXPERIENCE',
+    title: '12+ Builds',
+    subtitle: 'Shipped across Web & AI',
+    bg_color: '#D2BD45',
+    text_color: '#000000',
+    image_url: '',
+    link_url: '/projects',
+    col_span: 1,
+    visible: true,
+    sort_order: 2,
+  },
+  {
+    id: 'bt-3',
+    slot_index: 3,
+    label: 'TECH STACK',
+    title: 'Python · React · LLM',
+    subtitle: 'TypeScript, Supabase, PyTorch',
+    bg_color: '#D9D9D9',
+    text_color: '#000000',
+    image_url: '',
+    link_url: '/projects',
+    col_span: 2,
+    visible: true,
+    sort_order: 3,
+  },
+  {
+    id: 'bt-4',
+    slot_index: 4,
+    label: 'RESUME',
+    title: 'Download CV',
+    subtitle: 'Updated 2026',
+    bg_color: '#D9D9D9',
+    text_color: '#000000',
+    image_url: '',
+    link_url: '/connect',
+    col_span: 1,
+    visible: true,
+    sort_order: 4,
+  },
+  {
+    id: 'bt-5',
+    slot_index: 5,
+    label: 'WORKSHOPS',
+    title: '2026.12.24 Session',
+    subtitle: 'Data & Model Training',
+    bg_color: '#D9D9D9',
+    text_color: '#000000',
+    image_url: '',
+    link_url: '/achievement',
+    col_span: 2,
+    visible: true,
+    sort_order: 5,
+  },
+  {
+    id: 'bt-6',
+    slot_index: 6,
+    label: 'KNOWLEDGE HUB',
+    title: 'Notes & Datasets',
+    subtitle: 'Explore curated resources',
+    bg_color: '#D9D9D9',
+    text_color: '#000000',
+    image_url: '',
+    link_url: '/hub',
+    col_span: 2,
+    visible: true,
+    sort_order: 6,
+  },
+];
+
+export const DEFAULT_FILTER_OPTIONS: ProjectFilterOption[] = [
+  { id: 'fo-1', filter_group: 'language', label: 'Python', sort_order: 1 },
+  { id: 'fo-2', filter_group: 'language', label: 'TypeScript', sort_order: 2 },
+  { id: 'fo-3', filter_group: 'language', label: 'JavaScript', sort_order: 3 },
+  { id: 'fo-4', filter_group: 'language', label: 'PHP', sort_order: 4 },
+  { id: 'fo-5', filter_group: 'type', label: 'Web App', sort_order: 1 },
+  { id: 'fo-6', filter_group: 'type', label: 'AI/ML', sort_order: 2 },
+  { id: 'fo-7', filter_group: 'type', label: 'Chatbot', sort_order: 3 },
+  { id: 'fo-8', filter_group: 'type', label: 'UI/UX', sort_order: 4 },
+  { id: 'fo-9', filter_group: 'organization', label: 'Personal', sort_order: 1 },
+  { id: 'fo-10', filter_group: 'organization', label: 'University', sort_order: 2 },
+  { id: 'fo-11', filter_group: 'organization', label: 'Client', sort_order: 3 },
+  { id: 'fo-12', filter_group: 'organization', label: 'Open Source', sort_order: 4 },
+];
+
+export const DEFAULT_PROJECTS: Project[] = [
+  {
+    id: 'proj-1',
+    slug: 'university-assist-chatbot',
+    title: 'University assist chatbot',
+    subtitle: 'AI Campus Assistant & RAG',
+    tag_label: 'AI / RAG System',
+    description:
+      'An intelligent university assistant chatbot built with Retrieval-Augmented Generation (RAG) to answer student queries on timetables, exam rules, and campus services.',
+    cover_image:
+      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
+    gallery_images: [],
+    language: 'Python',
+    project_type: 'Chatbot',
+    organization: 'University',
+    metric_left: '08 Doc',
+    metric_right: '2450 Queries',
+    tech_stack: ['Python', 'LangChain', 'FastAPI', 'React', 'Vector DB'],
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    docs_url: '',
+    is_featured: true,
+    sort_order: 1,
+  },
+  {
+    id: 'proj-2',
+    slug: 'boarding-booking-website',
+    title: 'Boarding booking website',
+    subtitle: 'Student Accommodation Finder',
+    tag_label: 'Full-Stack Web',
+    description:
+      'A responsive boarding house discovery and booking platform tailored for university students, featuring map filtering, room availability, and landlord dashboards.',
+    cover_image:
+      'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=900&q=80',
+    gallery_images: [],
+    language: 'PHP',
+    project_type: 'Web App',
+    organization: 'University',
+    metric_left: '06 Doc',
+    metric_right: '980 Rooms',
+    tech_stack: ['PHP', 'MySQL', 'Tailwind CSS', 'JavaScript'],
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    docs_url: '',
+    is_featured: true,
+    sort_order: 2,
+  },
+  {
+    id: 'proj-3',
+    slug: 'group-chat-web-app',
+    title: 'Group chat web app',
+    subtitle: 'Real-time Study Rooms',
+    tag_label: 'Realtime App',
+    description:
+      'Low-latency group chat and collaborative study room web application with channel threads, file sharing, and presence indicators.',
+    cover_image:
+      'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80',
+    gallery_images: [],
+    language: 'TypeScript',
+    project_type: 'Web App',
+    organization: 'Personal',
+    metric_left: '05 Doc',
+    metric_right: '1420 Msgs',
+    tech_stack: ['React', 'TypeScript', 'Supabase', 'WebSockets'],
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    docs_url: '',
+    is_featured: true,
+    sort_order: 3,
+  },
+  {
+    id: 'proj-4',
+    slug: 'daily-memo-taskello',
+    title: 'Daily memo',
+    subtitle: 'Notes & Journaling',
+    tag_label: 'Taskello App Card Design',
+    description:
+      'Minimalist dark-mode daily memo and journaling application designed for rapid thought capture, structured tagging, and markdown export.',
+    cover_image:
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
+    gallery_images: [],
+    language: 'TypeScript',
+    project_type: 'UI/UX',
+    organization: 'Personal',
+    metric_left: '05 Doc',
+    metric_right: '1270 Notes',
+    tech_stack: ['React', 'Tailwind CSS', 'Framer Motion'],
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    docs_url: '',
+    is_featured: false,
+    sort_order: 4,
+  },
+  {
+    id: 'proj-5',
+    slug: 'data-ai-training-hub',
+    title: 'Data & AI training hub',
+    subtitle: 'Dataset Curation Toolkit',
+    tag_label: 'AI/ML Pipeline',
+    description:
+      'Interactive educational toolkit and dataset cleaner created for student workshops to demonstrate how raw data is labeled, split, and used to train ML models.',
+    cover_image:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+    gallery_images: [],
+    language: 'Python',
+    project_type: 'AI/ML',
+    organization: 'Open Source',
+    metric_left: '12 Doc',
+    metric_right: '3400 Rows',
+    tech_stack: ['Python', 'Pandas', 'Scikit-Learn', 'Jupyter'],
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    docs_url: '',
+    is_featured: false,
+    sort_order: 5,
+  },
+  {
+    id: 'proj-6',
+    slug: 'human-ai-synergy-lab',
+    title: 'Human-AI Synergy Lab',
+    subtitle: 'Prompt & Eval Workbench',
+    tag_label: 'AI/ML Tooling',
+    description:
+      'A lightweight workbench for evaluating human-in-the-loop AI workflows, comparing model outputs, and logging feedback.',
+    cover_image:
+      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80',
+    gallery_images: [],
+    language: 'JavaScript',
+    project_type: 'AI/ML',
+    organization: 'Open Source',
+    metric_left: '04 Doc',
+    metric_right: '860 Evals',
+    tech_stack: ['Next.js', 'Node.js', 'OpenAI API'],
+    github_url: 'https://github.com',
+    live_url: 'https://example.com',
+    docs_url: '',
+    is_featured: false,
+    sort_order: 6,
+  },
+];
+
+export const DEFAULT_ACHIEVEMENTS: Achievement[] = [
+  {
+    id: 'ach-1',
+    title: 'Data Literacy & AI Model Training Awareness Session',
+    category: 'Workshop',
+    issuer: 'Student Tech Community',
+    date_label: '2026.12.24',
+    description:
+      'Led an interactive session teaching students about DATA fundamentals, dataset preparation, and how to train AI/ML models for real-world applications.',
+    image_url:
+      'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80',
+    verify_url: 'https://example.com',
+    is_featured: true,
+    sort_order: 1,
+  },
+  {
+    id: 'ach-2',
+    title: 'University Hackathon — AI Track Finalist',
+    category: 'Award',
+    issuer: 'Faculty of Computing',
+    date_label: '2026.08.15',
+    description:
+      'Recognized for building the University Assist Chatbot prototype with fast semantic search over campus documentation.',
+    image_url:
+      'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80',
+    verify_url: 'https://example.com',
+    is_featured: true,
+    sort_order: 2,
+  },
+  {
+    id: 'ach-3',
+    title: 'Machine Learning Specialization',
+    category: 'Certificate',
+    issuer: 'DeepLearning.AI & Coursera',
+    date_label: '2025.11.10',
+    description:
+      'Completed supervised learning, neural networks, decision trees, and recommender systems with hands-on Python labs.',
+    image_url:
+      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80',
+    verify_url: 'https://example.com',
+    is_featured: false,
+    sort_order: 3,
+  },
+];
+
+export const DEFAULT_EDUCATION: EducationItem[] = [
+  {
+    id: 'edu-1',
+    institution: 'University of Technology',
+    degree: 'B.Sc. (Hons) in Computer Science & AI',
+    field_of_study: 'Artificial Intelligence & Software Engineering',
+    period: '2023 — Present',
+    location: 'Sri Lanka',
+    description:
+      'Focusing on machine learning systems, human-computer interaction, and scalable full-stack architectures.',
+    modules: [
+      'Machine Learning',
+      'Data Structures & Algorithms',
+      'Natural Language Processing',
+      'Database Systems',
+      'Software Architecture',
+    ],
+    logo_url: '',
+    certificate_url: '',
+    is_active_default: true,
+    sort_order: 1,
+  },
+  {
+    id: 'edu-2',
+    institution: 'DeepLearning.AI',
+    degree: 'Applied AI & Data Engineering Track',
+    field_of_study: 'Model Training & Data Pipelines',
+    period: '2025',
+    location: 'Online',
+    description:
+      'Intensive practical coursework on dataset curation, fine-tuning, and deploying ML models.',
+    modules: ['Supervised ML', 'Neural Networks', 'RAG & Embeddings', 'Model Evaluation'],
+    logo_url: '',
+    certificate_url: '',
+    is_active_default: false,
+    sort_order: 2,
+  },
+];
+
+export const DEFAULT_HUB_RESOURCES: HubResource[] = [
+  {
+    id: 'hub-1',
+    title: 'How to Prepare Clean Datasets for AI Model Training',
+    resource_type: 'Article',
+    summary:
+      'A practical checklist from my 2026.12.24 student workshop covering data collection, labeling, splitting, and bias checks.',
+    content: `Why Data Quality Beats Model Size
+
+When teaching students how to train AI models, the biggest realization is that 80% of model performance comes from clean, representative data.`,
+    tags: ['AI Training', 'Data', 'Workshop'],
+    cover_image:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+    download_url: '',
+    external_url: '',
+    attachments: [
+      { label: 'Workshop Slides (PDF)', url: 'https://example.com/slides.pdf', file_type: 'PDF · 2.4 MB' },
+      { label: 'Data Cleaning Checklist (CSV)', url: 'https://example.com/checklist.csv', file_type: 'CSV · 140 KB' },
+    ],
+    articles: [
+      {
+        title: '1. Define the Target & Clean Deduplication',
+        read_time: '3 min read',
+        content:
+          'Before collecting a single row, write down what the model should predict and how humans would verify it. Remove near-duplicates between train and validation splits to prevent data leakage.',
+      },
+      {
+        title: '2. Evaluate with Real Edge Cases',
+        read_time: '3 min read',
+        content:
+          'Always keep a held-out test set that mirrors real-world noise, lighting, or phrasing variations before deploying your model.',
+      },
+    ],
+    read_time: '6 min read',
+  },
+  {
+    id: 'hub-2',
+    title: 'University FAQ Sample Dataset (JSONL)',
+    resource_type: 'Dataset',
+    summary:
+      'Structured Q&A pairs formatted for fine-tuning and RAG evaluation in campus assistant chatbots.',
+    content:
+      'Includes 250+ anonymized student Q&A pairs with category tags, intent labels, and reference snippets.',
+    tags: ['NLP', 'RAG', 'Dataset'],
+    cover_image:
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+    download_url: 'https://example.com/faq-train.jsonl',
+    external_url: '',
+    attachments: [
+      { label: 'Training Split (JSONL)', url: 'https://example.com/faq-train.jsonl', file_type: 'JSONL · 920 KB' },
+      { label: 'Evaluation Split (JSONL)', url: 'https://example.com/faq-eval.jsonl', file_type: 'JSONL · 280 KB' },
+    ],
+    articles: [
+      {
+        title: 'Schema & Prompt Formatting Guide',
+        read_time: '4 min read',
+        content:
+          'Each JSONL line contains system, user, and assistant keys ready for OpenAI, Gemini, or open-weight fine-tuning pipelines.',
+      },
+    ],
+    read_time: 'Dataset · 1.2 MB',
+  },
+  {
+    id: 'hub-3',
+    title: 'Human-AI Synergy: Designing Calm Interfaces',
+    resource_type: 'Study Note',
+    summary: 'Notes on building AI tools that augment human judgment instead of replacing it.',
+    content:
+      'Key principles: transparent confidence indicators, fast human override, and verifiable citations.',
+    tags: ['UI/UX', 'AI Synergy', 'Notes'],
+    cover_image:
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
+    download_url: '',
+    external_url: 'https://example.com',
+    attachments: [
+      { label: 'UI Pattern Deck (Figma PDF)', url: 'https://example.com/patterns.pdf', file_type: 'PDF · 1.8 MB' },
+    ],
+    articles: [
+      {
+        title: 'Designing Verifiable Citations in AI UI',
+        read_time: '4 min read',
+        content:
+          'Users trust AI assistants when every generated claim links directly to its source snippet and allows one-click manual editing.',
+      },
+    ],
+    read_time: '4 min read',
+  },
+];
+
+export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
+  {
+    id: 'soc-1',
+    platform: 'GitHub',
+    handle: '@vishaldananjaya',
+    url: 'https://github.com',
+    followers_count: '450+ Stars',
+    description: 'Open-source AI experiments, full-stack web apps, and workshop starter kits.',
+    featured_post_title: 'University Assist Chatbot v2',
+    featured_post_url: 'https://github.com',
+    accent_color: '#A3D245',
+    sort_order: 1,
+  },
+  {
+    id: 'soc-2',
+    platform: 'LinkedIn',
+    handle: 'Vishal Dananjaya',
+    url: 'https://linkedin.com',
+    followers_count: '1.8K Connections',
+    description: 'Sharing insights on AI literacy, student mentorship, and software engineering.',
+    featured_post_title: 'Recap: 2026.12.24 Data & AI Workshop',
+    featured_post_url: 'https://linkedin.com',
+    accent_color: '#D2BD45',
+    sort_order: 2,
+  },
+  {
+    id: 'soc-3',
+    platform: 'YouTube',
+    handle: '@vishaldananjaya',
+    url: 'https://youtube.com',
+    followers_count: '1.2K Subscribers',
+    description: 'Visual walkthroughs on training ML models and building modern web apps.',
+    featured_post_title: 'How AI Models Learn from Data',
+    featured_post_url: 'https://youtube.com',
+    accent_color: '#CF0F0F',
+    sort_order: 3,
+  },
+  {
+    id: 'soc-4',
+    platform: 'X / Twitter',
+    handle: '@vishal_ai',
+    url: 'https://x.com',
+    followers_count: '900+ Followers',
+    description: 'Quick threads on human-AI synergy, datasets, and daily builds.',
+    featured_post_title: 'Why clean data > huge models',
+    featured_post_url: 'https://x.com',
+    accent_color: '#D9D9D9',
+    sort_order: 4,
+  },
+];
+
+export const DEFAULT_MEDIA_ASSETS: MediaAsset[] = [
+  {
+    id: 'med-1',
+    name: 'Hero Workshop Banner',
+    url: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80',
+    storage_path: '',
+    source_type: 'external',
+    size_bytes: 0,
+  },
+  {
+    id: 'med-2',
+    name: 'Vishal Portrait',
+    url: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
+    storage_path: '',
+    source_type: 'external',
+    size_bytes: 0,
+  },
+];
