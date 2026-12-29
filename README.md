@@ -2,6 +2,9 @@
 
 A dark-mode bento portfolio website with a full-stack Supabase Admin Dashboard CMS (`/admin`), dual image support (Upload from PC + Paste Image URL), global `Ctrl+K` search, interactive lime-green vertical timeline, and 5-column filterable projects catalog.
 
+<img width="1592" height="778" alt="image" src="https://github.com/user-attachments/assets/56512985-144f-4c61-aece-05fa51978bb2" />
+
+
 ---
 
 ## Tech Stack ($0/month Free Tier)
