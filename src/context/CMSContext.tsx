@@ -29,6 +29,8 @@ import type {
 
 const CACHE_KEY_SETTINGS = 'vd_cms_site_settings';
 const CACHE_KEY_HOME = 'vd_cms_home_config';
+const CACHE_KEY_TIMELINE = 'vd_cms_timeline_items';
+const CACHE_KEY_BENTO = 'vd_cms_bento_tiles';
 
 function readCache<T>(key: string, fallback: T): T {
   try {
@@ -36,6 +38,14 @@ function readCache<T>(key: string, fallback: T): T {
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch {
     return fallback;
+  }
+}
+
+function writeCache<T>(key: string, value: T): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota or private-mode errors
   }
 }
 
@@ -85,8 +95,12 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [homeConfig, setHomeConfig] = useState<HomeConfig>(() =>
     readCache<HomeConfig>(CACHE_KEY_HOME, DEFAULT_HOME_CONFIG)
   );
-  const [timelineItems, setTimelineItems] = useState<HomeTimelineItem[]>(DEFAULT_TIMELINE_ITEMS);
-  const [bentoTiles, setBentoTiles] = useState<HomeBentoTile[]>(DEFAULT_BENTO_TILES);
+  const [timelineItems, setTimelineItems] = useState<HomeTimelineItem[]>(() =>
+    readCache<HomeTimelineItem[]>(CACHE_KEY_TIMELINE, DEFAULT_TIMELINE_ITEMS)
+  );
+  const [bentoTiles, setBentoTiles] = useState<HomeBentoTile[]>(() =>
+    readCache<HomeBentoTile[]>(CACHE_KEY_BENTO, DEFAULT_BENTO_TILES)
+  );
   const [filterOptions, setFilterOptions] = useState<ProjectFilterOption[]>(DEFAULT_FILTER_OPTIONS);
   const [projects, setProjects] = useState<Project[]>(DEFAULT_PROJECTS);
   const [achievements, setAchievements] = useState<Achievement[]>(DEFAULT_ACHIEVEMENTS);
@@ -131,15 +145,23 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (settingsRes.data) {
         const nextSettings = settingsRes.data as SiteSettings;
         setSiteSettings(nextSettings);
-        localStorage.setItem(CACHE_KEY_SETTINGS, JSON.stringify(nextSettings));
+        writeCache(CACHE_KEY_SETTINGS, nextSettings);
       }
       if (homeRes.data) {
         const nextHome = homeRes.data as HomeConfig;
         setHomeConfig(nextHome);
-        localStorage.setItem(CACHE_KEY_HOME, JSON.stringify(nextHome));
+        writeCache(CACHE_KEY_HOME, nextHome);
       }
-      if (timelineRes.data && timelineRes.data.length > 0) setTimelineItems(timelineRes.data as HomeTimelineItem[]);
-      if (bentoRes.data && bentoRes.data.length > 0) setBentoTiles(bentoRes.data as HomeBentoTile[]);
+      if (timelineRes.data && timelineRes.data.length > 0) {
+        const nextTimeline = timelineRes.data as HomeTimelineItem[];
+        setTimelineItems(nextTimeline);
+        writeCache(CACHE_KEY_TIMELINE, nextTimeline);
+      }
+      if (bentoRes.data && bentoRes.data.length > 0) {
+        const nextBento = bentoRes.data as HomeBentoTile[];
+        setBentoTiles(nextBento);
+        writeCache(CACHE_KEY_BENTO, nextBento);
+      }
       if (filtersRes.data && filtersRes.data.length > 0) setFilterOptions(filtersRes.data as ProjectFilterOption[]);
       if (projectsRes.data && projectsRes.data.length > 0) setProjects(projectsRes.data as Project[]);
       if (achievementsRes.data && achievementsRes.data.length > 0) setAchievements(achievementsRes.data as Achievement[]);
