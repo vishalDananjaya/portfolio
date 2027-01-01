@@ -5,6 +5,18 @@ import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { useCMS } from '../context/CMSContext';
 import { ImageWithSkeleton } from '../components/common/ImageWithSkeleton';
 
+interface BentoTile {
+  id: string;
+  visible?: boolean;
+  link_url?: string;
+  bg_color?: string;
+  text_color?: string;
+  image_url?: string;
+  label?: string;
+  title: string;
+  subtitle?: string;
+}
+
 export const HomePage: React.FC = () => {
   const { homeConfig, timelineItems, bentoTiles } = useCMS();
   const navigate = useNavigate();
@@ -34,6 +46,49 @@ export const HomePage: React.FC = () => {
     } else if (item.external_url) {
       window.open(item.external_url, '_blank', 'noopener,noreferrer');
     }
+  };
+
+  const renderBentoTile = (tile: BentoTile, spanClass: string) => {
+    const backgroundColor =
+      !tile.bg_color || tile.bg_color.toLowerCase() === '#000000'
+        ? '#121212'
+        : tile.bg_color;
+
+    return (
+      <Link
+        key={tile.id}
+        to={tile.link_url || '#'}
+        style={{
+          backgroundColor,
+          color: tile.text_color,
+        }}
+        className={`${spanClass} relative rounded-[18px] border border-[#2A2A2A] bento-glow shadow-[0_6px_24px_rgba(255,255,255,0.06)] hover:border-white/40 hover:shadow-[0_8px_28px_rgba(255,255,255,0.12)] p-4 flex flex-col justify-between min-h-[112px] overflow-hidden group transition-all duration-200 hover:-translate-y-0.5`}
+      >
+        {tile.image_url && (
+          <img
+            src={tile.image_url}
+            alt={tile.title}
+            className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity"
+          />
+        )}
+        <div className="relative z-10 flex items-center justify-between gap-1">
+          <span className="text-[10px] font-bold uppercase tracking-wider opacity-75">
+            {tile.label}
+          </span>
+          <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
+        </div>
+        <div className="relative z-10 mt-2">
+          <p className="text-sm sm:text-base font-extrabold leading-tight">
+            {tile.title}
+          </p>
+          {tile.subtitle && (
+            <p className="text-[11px] opacity-80 mt-0.5 line-clamp-1">
+              {tile.subtitle}
+            </p>
+          )}
+        </div>
+      </Link>
+    );
   };
 
   return (
@@ -103,7 +158,6 @@ export const HomePage: React.FC = () => {
                   onClick={() => handleTimelineClick(item)}
                   className="relative flex items-center gap-4 cursor-pointer group"
                 >
-                  {/* Vertical connector line */}
                   {!isLast && (
                     <span
                       className="absolute left-[15px] top-8 bottom-[-22px] w-[2px] bg-white/30 pointer-events-none"
@@ -111,7 +165,6 @@ export const HomePage: React.FC = () => {
                     />
                   )}
 
-                  {/* Node circle */}
                   <div className="w-8 h-8 flex items-center justify-center shrink-0">
                     <motion.div
                       layout
@@ -124,7 +177,6 @@ export const HomePage: React.FC = () => {
                     />
                   </div>
 
-                  {/* Label + Quick Navigate */}
                   <div className="flex-1 min-w-0 flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <p
@@ -171,45 +223,102 @@ export const HomePage: React.FC = () => {
           transition={{ duration: 0.4, delay: 0.16 }}
           className="lg:col-span-7 flex flex-col gap-3.5"
         >
-          {/* Top Sub-Row (3 tiles: 2fr, 1fr, 2fr on md+) */}
+          {/* Top Sub-Row (3 tiles: 2fr, 1fr, 2fr on sm+) */}
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-3.5 flex-1">
             {topRowTiles.map((tile, idx) => {
               const spanClass =
-                idx === 0
-                  ? 'sm:col-span-2'
-                  : idx === 1
-                  ? 'sm:col-span-1'
-                  : 'sm:col-span-2';
-              return (
-                <Link
-                  key={tile.id}
-                  to={tile.link_url || '#'}
-                  style={{
-                    backgroundColor:
-                      !tile.bg_color || tile.bg_color.toLowerCase() === '#000000'
-                        ? '#121212'
-                        : tile.bg_color,
-                    color: tile.text_color,
-                  }}
-                  className={`${spanClass} relative rounded-[18px] border border-[#2A2A2A] bento-glow shadow-[0_6px_24px_rgba(255,255,255,0.06)] hover:border-white/40 hover:shadow-[0_8px_28px_rgba(255,255,255,0.12)] p-4 flex flex-col justify-between min-h-[112px] overflow-hidden group transition-all duration-200 hover:-translate-y-0.5`}
-                >
-                  {tile.image_url && (
-                    <img
-                      src={tile.image_url}
-                      alt={tile.title}
-                      className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider opacity-75">
-                      {tile.label}
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                  <div className="relative z-10 mt-2">
-                    <p className="text-sm sm:text-base font-extrabold leading-tight">
-                      {tile.title}
-                    </p>
-                    {tile.subtitle && (
-                      <p className="text-[11px] opacity-80 mt-0.5 line-clamp-1">
-                        {tile.subtitle}
+                idx === 0 ? 'sm:col-span-2' : idx === 1 ? 'sm:col-span-1' : 'sm:col-span-2';
+              return renderBentoTile(tile, spanClass);
+            })}
+          </div>
+
+          {/* Bottom Sub-Row (3 tiles: 1fr, 2fr, 2fr on sm+) */}
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-3.5 flex-1">
+            {bottomRowTiles.map((tile, idx) => {
+              const spanClass =
+                idx === 0 ? 'sm:col-span-1' : idx === 1 ? 'sm:col-span-2' : 'sm:col-span-2';
+              return renderBentoTile(tile, spanClass);
+            })}
+          </div>
+        </motion.section>
+      </div>
+
+      {/* ROW 3: 2-Column Asymmetric Showcase (65% Left / 35% Right) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
+          className="lg:col-span-8 relative min-h-[220px] rounded-[22px] overflow-hidden border border-[#262626] bg-[#121212] bento-glow"
+        >
+          {homeConfig.featured_left_image && (
+            <img
+              src={homeConfig.featured_left_image}
+              alt="Featured Left"
+              className="w-full h-full object-cover"
+            />
+          )}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.24 }}
+          className="lg:col-span-4 relative min-h-[220px] rounded-[22px] overflow-hidden border border-[#262626] bg-[#121212] bento-glow"
+        >
+          {homeConfig.featured_right_image && (
+            <img
+              src={homeConfig.featured_right_image}
+              alt="Featured Right"
+              className="w-full h-full object-cover"
+            />
+          )}
+        </motion.div>
+      </div>
+
+      {/* ROW 4: Full-Width Bottom Bento Banner */}
+      <motion.section
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.28 }}
+        className="relative rounded-[22px] overflow-hidden border border-[#262626] bg-[#141414] bento-glow p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+      >
+        {homeConfig.bottom_banner_image && (
+          <>
+            <img
+              src={homeConfig.bottom_banner_image}
+              alt="Bottom Banner"
+              className="absolute inset-0 w-full h-full object-cover opacity-25"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/40" />
+          </>
+        )}
+
+        <div className="relative z-10 space-y-2 max-w-2xl">
+          {homeConfig.bottom_banner_badge && (
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-white/80">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{homeConfig.bottom_banner_badge}</span>
+            </div>
+          )}
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            {homeConfig.bottom_banner_title}
+          </h2>
+          {homeConfig.bottom_banner_subtitle && (
+            <p className="text-xs sm:text-sm text-white/80">
+              {homeConfig.bottom_banner_subtitle}
+            </p>
+          )}
+        </div>
+
+        <Link
+          to={homeConfig.bottom_banner_link || '/contact'}
+          className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white text-black px-5 py-2.5 text-xs sm:text-sm font-bold hover:scale-[1.02] transition-transform shrink-0"
+        >
+          <span>{homeConfig.bottom_banner_cta || 'Start a Conversation'}</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
+      </motion.section>
+    </div>
+  );
+};
